@@ -4,12 +4,10 @@ public:
         int n = nums.size();
         k = k % n;
 
-        vector<int> ans(n);
+        reverse(nums.begin(), nums.end());
 
-        for(int i = 0; i < n; i++){
-            ans[(i+k)%n] = nums[i];
-        }
+        reverse(nums.begin(), nums.begin() + k);
 
-        nums = ans;
+        reverse(nums.begin() + k, nums.end());
     }
 };
